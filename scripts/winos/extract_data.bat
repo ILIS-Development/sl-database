@@ -16,9 +16,12 @@ REM default, the document table is skipped.
 REM
 REM Configure variables to use for script
 SET current_dir=%~dp0
-SET pg_dump="%current_dir%\bin\psql\pg_dump"
+SET pg_dump="C:\Program Files\PostgreSQL\9.5\bin\pg_dump.exe"
 SET data_path=%current_dir%..\..\data\
-SET zip_exe="%current_dir%bin\7z\7z.exe"
+SET zip_exe="C:\Program Files\7-Zip\7z.exe"
+REM These programs must be installed. Change the paths above if yours are in other folders.
+IF NOT EXIST %pg_dump% ECHO Not found: %pg_dump%. Install it or change the path in this script. & PAUSE & EXIT /B 1
+IF NOT EXIST %zip_exe% ECHO Not found: %zip_exe%. Install it or change the path in this script. & PAUSE & EXIT /B 1
 SET EXTRACT_LOG="%current_dir%data.log"
 SET host=localhost
 SET port=5432

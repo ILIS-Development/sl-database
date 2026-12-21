@@ -7,7 +7,9 @@ REM the SOLA database on other computers as required.
 REM 
 REM Configure variables to use for script
 SET current_dir=%~dp0
-SET pg_dump="%current_dir%bin\psql\pg_dump"
+SET pg_dump="C:\Program Files\PostgreSQL\9.5\bin\pg_dump.exe"
+REM These programs must be installed. Change the paths above if yours are in other folders.
+IF NOT EXIST %pg_dump% ECHO Not found: %pg_dump%. Install it or change the path in this script. & PAUSE & EXIT /B 1
 SET schema_path=%current_dir%..\..\schema\
 SET EXTRACT_LOG="%current_dir%schema.log"
 SET host=localhost

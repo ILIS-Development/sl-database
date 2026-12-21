@@ -5,7 +5,9 @@ REM directory into the SOLA database.
 REM
 REM Configure variables to use for script
 SET current_dir=%~dp0
-SET psql="%current_dir%bin\psql\psql.exe"
+SET psql="C:\Program Files\PostgreSQL\9.5\bin\psql.exe"
+REM These programs must be installed. Change the paths above if yours are in other folders.
+IF NOT EXIST %psql% ECHO Not found: %psql%. Install it or change the path in this script. & PAUSE & EXIT /B 1
 SET LOAD_LOG="%current_dir%load_files.log"
 SET host=localhost
 SET port=5432

@@ -43,6 +43,12 @@ The Bash shell files can also be customized for use on MacOS by
 setting the appropriate installation locations for the psql, 
 pg_dump and zip_exe variables.  
 
+The Windows scripts need these programs installed. If yours are in 
+other folders, change the paths at the top of each script.
+- PostgreSQL client programs: C:\Program Files\PostgreSQL\9.5\bin
+- 7-Zip: C:\Program Files\7-Zip
+- Graphviz (only for gen_data_dictionary): C:\Program Files\Graphviz
+
 > Managing Database Changes
 
 All changes to the database must be captured as a changeset script 
