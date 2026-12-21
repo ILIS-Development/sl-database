@@ -10,7 +10,9 @@ REM reference_data.sql and business_rules.sql files.
 REM 
 REM Configure variables to use for script
 SET current_dir=%~dp0
-SET pg_dump="%current_dir%\bin\psql\pg_dump"
+SET pg_dump="C:\Program Files\PostgreSQL\9.5\bin\pg_dump.exe"
+REM These programs must be installed. Change the paths above if yours are in other folders.
+IF NOT EXIST %pg_dump% ECHO Not found: %pg_dump%. Install it or change the path in this script. & PAUSE & EXIT /B 1
 SET config_path=%current_dir%..\..\config\
 SET EXTRACT_LOG="%current_dir%config.log"
 SET host=localhost

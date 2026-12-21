@@ -8,9 +8,7 @@ REM For details on the SchemaSpy utility, refer to
 REM http://schemaspy.sourceforge.net/ 
 REM 
 REM For details on Graphvis see http://www.graphviz.org/. 
-REM To reduce size of the Graphvis dependency, only the 
-REM binaries required for the dot executable have been 
-REM added to the scripts bin folder. 
+REM Graphviz must be installed; it is not part of this repository.
 REM
 REM The data dictionary is generated into the doc folder.
 REM This script also replaces the landing page generated
@@ -24,10 +22,13 @@ REM Configure variables to use for script
 SET current_dir=%~dp0
 SET common_dir=%current_dir%..\common\
 SET schema_spy=java -jar "%common_dir%schemaSpy_5.0.0.jar"
-SET graph_vis="%current_dir%bin\graphvis"
+SET graph_vis="C:\Program Files\Graphviz"
 SET doc_path=%current_dir%..\..\doc
 SET DICT_LOG="%current_dir%\data_dict.log"
-SET zip_exe="%current_dir%bin\7z\7z.exe"
+SET zip_exe="C:\Program Files\7-Zip\7z.exe"
+REM These programs must be installed. Change the paths above if yours are in other folders.
+IF NOT EXIST %graph_vis%\bin\dot.exe ECHO Not found: %graph_vis%\bin\dot.exe. Install it or change the path in this script. & PAUSE & EXIT /B 1
+IF NOT EXIST %zip_exe% ECHO Not found: %zip_exe%. Install it or change the path in this script. & PAUSE & EXIT /B 1
 SET host=localhost
 SET port=5432
 SET dbName=sola

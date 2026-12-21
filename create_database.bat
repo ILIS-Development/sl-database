@@ -11,8 +11,11 @@ REM from an existing SOLA database into the necessary SQL files.
 
 REM Configure variables to use for script
 SET current_dir=%~dp0
-SET psql="%current_dir%scripts\winos\bin\psql\psql.exe"
-SET zip_exe="%current_dir%scripts\winos\bin\7z\7z.exe"
+SET psql="C:\Program Files\PostgreSQL\9.5\bin\psql.exe"
+SET zip_exe="C:\Program Files\7-Zip\7z.exe"
+REM These programs must be installed. Change the paths above if yours are in other folders.
+IF NOT EXIST %psql% ECHO Not found: %psql%. Install it or change the path in this script. & PAUSE & EXIT /B 1
+IF NOT EXIST %zip_exe% ECHO Not found: %zip_exe%. Install it or change the path in this script. & PAUSE & EXIT /B 1
 SET data_path=%current_dir%data\
 SET BUILD_LOG="%current_dir%build.log"
 SET host=localhost
