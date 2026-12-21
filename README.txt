@@ -1,3 +1,12 @@
+ABOUT THIS COPY
+This repository is a copy, with its full history, of FAO's SOLA State Land repository:
+https://github.com/SOLA-SL-FAO/database
+It is maintained by ILIS-Development, and the code may differ from FAO's.
+This is not an official FAO project. See LICENSE and
+THIRD-PARTY-NOTICES.md.
+
+----------------------------------------------------------------------
+
 Database repository for the Solutions for Open Land Administration
 (SOLA) open source project. This repository contains sql scripts
 and OS batch/command files for building and populating the SOLA 
